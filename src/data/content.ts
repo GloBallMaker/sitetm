@@ -166,12 +166,14 @@ export interface TeamMember {
   role: Bilingual;
   bio: Bilingual;
   expertise: Bilingual[];
+  photo?: string;
   linkedin?: string;
 }
 
 export const team: TeamMember[] = [
   {
     id: 'mykhalevskyi',
+    photo: '/team/mykhalevskyi.webp',
     name: 'Юрій Михалевський',
     role: { uk: 'Керуючий партнер', en: 'Managing Partner' },
     bio: {
@@ -186,6 +188,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'shvadchenko',
+    photo: '/team/shvadchenko.webp',
     name: 'Євген Швадченко',
     role: { uk: 'Партнер', en: 'Partner' },
     bio: {
@@ -200,6 +203,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'shturmak',
+    photo: '/team/shturmak.webp',
     name: 'Владислав Штурмак',
     role: { uk: 'Юрист', en: 'Lawyer' },
     bio: {
@@ -214,6 +218,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'koshil',
+    photo: '/team/koshil.webp',
     name: 'Руслан Кошіль',
     role: { uk: 'Юрист', en: 'Lawyer' },
     bio: {
@@ -228,6 +233,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'manko',
+    photo: '/team/manko.webp',
     name: 'Юлія Манько',
     role: { uk: 'Юристка', en: 'Lawyer' },
     bio: {
@@ -242,6 +248,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'onysko',
+    photo: '/team/onysko.webp',
     name: 'Данило Онисько',
     role: { uk: 'Юрист', en: 'Lawyer' },
     bio: {
@@ -256,6 +263,7 @@ export const team: TeamMember[] = [
   },
   {
     id: 'gutnyk',
+    photo: '/team/gutnyk.webp',
     name: 'Ростислав Гутник',
     role: { uk: 'Радник', en: 'Counsel' },
     bio: {
@@ -307,96 +315,6 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export interface InsightArticle {
-  id: string;
-  slug: string;
-  title: Bilingual;
-  excerpt: Bilingual;
-  category: Bilingual;
-  date: string;
-  readingTime: number;
-  content: Bilingual;
-}
-
-export const insights: InsightArticle[] = [
-  {
-    id: 'tm-registration',
-    slug: 'trademark-registration-guide',
-    title: {
-      uk: 'Захистіть свій бізнес: реєстрація торговельної марки та програмного коду',
-      en: 'Protect your business: trademark and software code registration',
-    },
-    excerpt: {
-      uk: 'Гарантуйте безпеку своїх ідей. Реєстрація торговельної марки та програмного коду — ключовий крок до захисту бренду та технологій від копіювання.',
-      en: 'Secure your ideas. Registering a trademark and software code is a key step in protecting your brand and technology from copying.',
-    },
-    category: { uk: 'Інтелектуальна власність', en: 'Intellectual Property' },
-    date: '2024-11-15',
-    readingTime: 5,
-    content: {
-      uk: 'У сучасному бізнес-середовищі інтелектуальна власність стає одним із найцінніших активів компанії. Реєстрація торговельної марки забезпечує правовий захист вашого бренду, а реєстрація програмного коду захищає ваші технологічні рішення від несанкціонованого використання.\n\nПроцес реєстрації торговельної марки в Україні включає подання заявки до Укрпатенту, перевірку на унікальність, публікацію та видачу свідоцтва. Важливо правильно визначити класи товарів та послуг за МКТУ, щоб забезпечити максимальний захист.\n\nЩодо програмного коду, в Україні можна захистити його як об\'єкт авторського права. Це дає можливість підтвердити авторство та дату створення, що особливо важливо для IT-компаній та стартапів.\n\nРекомендуємо розпочати процес захисту інтелектуальної власності якнайшвидше, оскільки пріоритет визначається за датою подання заявки. Професійний юридичний супровід на цьому етапі дозволяє уникнути помилок, які можуть коштувати часу та коштів у майбутньому.',
-      en: 'In today\'s business environment, intellectual property is becoming one of a company\'s most valuable assets. Trademark registration provides legal protection for your brand, while software code registration protects your technological solutions from unauthorized use.\n\nThe trademark registration process in Ukraine involves filing an application with Ukrpatent, checking for uniqueness, publication, and issuing a certificate. It\'s important to correctly identify the classes of goods and services under the Nice Classification to ensure maximum protection.\n\nFor software code, Ukraine allows protection as an object of copyright. This enables you to confirm authorship and creation date, which is especially important for IT companies and startups.\n\nWe recommend starting the intellectual property protection process as soon as possible, since priority is determined by the filing date. Professional legal support at this stage helps avoid mistakes that could cost time and money in the future.',
-    },
-  },
-  {
-    id: 'company-formation',
-    slug: 'company-formation-ukraine',
-    title: {
-      uk: 'Реєстрація юридичних осіб в Україні: що потрібно знати',
-      en: 'Company formation in Ukraine: what you need to know',
-    },
-    excerpt: {
-      uk: 'Швидка та професійна реєстрація ТОВ, ФОП та громадських організацій в Україні з повною юридичною підтримкою. Огляд процесу та ключових моментів.',
-      en: 'Fast and professional registration of LLCs, sole proprietorships, and NGOs in Ukraine with full legal support. An overview of the process and key points.',
-    },
-    category: { uk: 'Корпоративне право', en: 'Corporate Law' },
-    date: '2024-10-20',
-    readingTime: 7,
-    content: {
-      uk: 'Реєстрація юридичної особи в Україні — це перший крок до ведення легального бізнесу. Найпоширеніші організаційно-правові форми — Товариство з обмеженою відповідальністю (ТОВ) та Фізична особа-підприємець (ФОП).\n\nДля реєстрації ТОВ необхідно: визначити склад засновників, розмір статутного капіталу, обрати КВЕДи, підготувати статут та подати документи державному реєстратору. Процес зазвичай займає від 3 до 5 робочих днів.\n\nФОП реєструється швидше і простіше, що робить її популярною для малого бізнесу та індивідуальних підприємців. Однак варто враховувати, що ФОП несе відповідальність усім своїм майном.\n\nТакож ми надаємо супровід у реєстрації громадських організацій та благодійних фондів, які мають свої особливості та вимоги до установчих документів.\n\nПрофесійний юридичний супровід на етапі реєстрації дозволяє уникнути типових помилок: неправильного вибору КВЕДів, неадекватного статуту, проблем з податковою обліковою політикою.',
-      en: 'Registering a legal entity in Ukraine is the first step toward running a legitimate business. The most common legal forms are the Limited Liability Company (LLC) and the Sole Proprietorship (FOP).\n\nTo register an LLC, you need to: determine the founders, share capital amount, select economic activity codes (KVED), prepare the charter, and submit documents to the state registrar. The process typically takes 3 to 5 business days.\n\nA sole proprietorship registers faster and simpler, making it popular for small businesses and individual entrepreneurs. However, it\'s important to note that a sole proprietor is liable with all their personal assets.\n\nWe also provide support for registering NGOs and charitable foundations, which have their own specific requirements for founding documents.\n\nProfessional legal support at the registration stage helps avoid common mistakes: incorrect KVED selection, inadequate charter provisions, and issues with tax accounting policies.',
-    },
-  },
-  {
-    id: 'customs-disputes',
-    slug: 'customs-disputes-strategy',
-    title: {
-      uk: 'Митні спори: стратегія захисту інтересів бізнесу',
-      en: 'Customs disputes: a strategy for protecting business interests',
-    },
-    excerpt: {
-      uk: 'Митні спори вимагають глибокого розуміння законодавства та практичного досвіду. Розглядаємо ключові аспекти ведення митних спорів в Україні.',
-      en: 'Customs disputes require deep understanding of legislation and practical experience. We examine key aspects of handling customs disputes in Ukraine.',
-    },
-    category: { uk: 'Митниця та податки', en: 'Customs & Tax' },
-    date: '2024-09-10',
-    readingTime: 6,
-    content: {
-      uk: 'Митні спори — одна з найскладніших категорій юридичних проваджень, оскільки вони вимагають одночасного розуміння митного, податкового та адміністративного законодавства.\n\nНайпоширеніші причини митних спорів: неправильна класифікація товарів за ТН ЗЕД, визначення митної вартості, застосування пільг та квот, а також порушення процедур митного контролю.\n\nЕфективна стратегія захисту починається з ретельного аналізу обставин справи. Важливо вчасно оскаржити рішення митного органу, дотримуючись строків, передбачених законом.\n\nНаш досвід ведення митних спорів показує, що успіх залежить від якості підготовки документальної бази, глибини правового аналізу та вміння презентувати аргументи в судовому засіданні.\n\nРекомендуємо бізнесу проводити превентивний аудит митних операцій, щоб виявити потенційні ризики до того, як вони переростуть у спір.',
-      en: 'Customs disputes are one of the most complex categories of legal proceedings, as they require simultaneous understanding of customs, tax, and administrative law.\n\nThe most common causes of customs disputes: incorrect classification of goods under the HS code, determination of customs value, application of benefits and quotas, and violations of customs control procedures.\n\nAn effective defense strategy begins with a thorough analysis of the case circumstances. It\'s crucial to timely appeal the customs authority\'s decision, complying with statutory deadlines.\n\nOur experience in handling customs disputes shows that success depends on the quality of document preparation, depth of legal analysis, and the ability to present arguments in court.\n\nWe recommend that businesses conduct a preventive audit of customs operations to identify potential risks before they escalate into a dispute.',
-    },
-  },
-  {
-    id: 'startup-legal',
-    slug: 'startup-legal-foundation',
-    title: {
-      uk: 'Юридичний фундамент для стартапу: що потрібно знати засновнику',
-      en: 'Legal foundation for a startup: what a founder needs to know',
-    },
-    excerpt: {
-      uk: 'Ми розуміємо унікальні виклики, з якими стикаються стартапи в сфері інформаційних технологій. Огляд ключових юридичних аспектів.',
-      en: 'We understand the unique challenges faced by IT startups. An overview of key legal aspects for founders.',
-    },
-    category: { uk: 'Технології та IT', en: 'Technology & IT' },
-    date: '2024-08-05',
-    readingTime: 8,
-    content: {
-      uk: 'Стартапи в сфері інформаційних технологій стикаються з унікальними юридичними викликами з першого дня існування. Правильний юридичний фундамент може визначити успіх або невдачу проекту.\n\nКлючові юридичні аспекти для стартапу:\n\n1. Вибір організаційно-правової форми та реєстрація компанії.\n2. Розподіл часток між засновниками та засновницькі договори.\n3. Захист інтелектуальної власності — патенти, торговельні марки, авторське право на програмний код.\n4. Договори з працівниками та підрядниками, включаючи положення про конфіденційність та неконкуренцію.\n5. Правові аспекти залучення інвестицій — term sheets, договори про конвертовані позики.\n\nПрофесійна юридична підтримка на ранніх етапах дозволяє уникнути конфліктів між засновниками, захистити інтелектуальну власність та створити надійну основу для залучення інвестицій.',
-      en: 'IT startups face unique legal challenges from day one. A proper legal foundation can determine a project\'s success or failure.\n\nKey legal aspects for a startup:\n\n1. Choosing the legal form and registering the company.\n2. Distribution of shares among founders and founders\' agreements.\n3. Intellectual property protection — patents, trademarks, software code copyright.\n4. Employment and contractor agreements, including confidentiality and non-compete clauses.\n5. Legal aspects of fundraising — term sheets, convertible loan agreements.\n\nProfessional legal support at early stages helps avoid conflicts between founders, protect intellectual property, and create a solid foundation for attracting investment.',
-    },
-  },
-];
-
 export const firmInfo = {
   name: 'T&M Partners',
   fullName: {
@@ -412,6 +330,11 @@ export const firmInfo = {
   },
   phones: ['+38 (097) 967 12 33', '+38 (068) 100 99 10'],
   email: 'contact@tmlaw.com.ua',
+  social: {
+    facebook: 'https://www.facebook.com/tmboutiquelawfirm',
+    instagram: 'https://www.instagram.com/tmboutiquelawfirm/',
+    linkedin: 'https://www.linkedin.com/company/t-m-boutique-law-firm/',
+  },
   hours: {
     uk: 'Понеділок — П\'ятниця: 9:00 — 19:00\nВихідні: за домовленістю',
     en: 'Monday — Friday: 9:00 — 19:00\nWeekends: by appointment',

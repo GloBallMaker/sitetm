@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin, Phone, Mail } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { Link } from '@/components/LangLink';
+import { ArrowUpRight, MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { useLang } from '@/context/lang';
 import { firmInfo } from '@/data/content';
 
 export function Footer() {
@@ -15,7 +15,7 @@ export function Footer() {
             <Link to="/" className="inline-flex items-center">
               <span className="relative h-16 w-16 overflow-hidden rounded-[14px] bg-ink shadow-sm">
                 <img
-                  src="/65394f7c2116030016324a73_optimized_1140_e1154x1154-7x0.webp"
+                  src="/logo.webp"
                   alt="T&M Boutique Law Firm"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -30,6 +30,24 @@ export function Footer() {
                 'Boutique law firm. Lviv, Ukraine. Since 2014.'
               )}
             </p>
+            <div className="mt-6 flex items-center gap-3">
+              {[
+                { href: firmInfo.social.facebook, label: 'Facebook', Icon: Facebook },
+                { href: firmInfo.social.instagram, label: 'Instagram', Icon: Instagram },
+                { href: firmInfo.social.linkedin, label: 'LinkedIn', Icon: Linkedin },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex w-9 h-9 items-center justify-center border border-ivory/15 text-silver hover:text-ivory hover:border-cobalt hover:bg-cobalt transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
             <p className="mt-4 text-xs text-silver/60">
               © {new Date().getFullYear()} {t('АО «Танасишин, Михалевський і Партнери»', 'Tanasyshyn, Mykhalevskyi & Partners')}
             </p>
@@ -42,10 +60,11 @@ export function Footer() {
             </p>
             <ul className="space-y-3">
               {[
+                { to: '/services', label: t('Послуги та ціни', 'Services & prices') },
                 { to: '/practices', label: t('Практики', 'Practices') },
                 { to: '/about', label: t('Про нас', 'About') },
                 { to: '/team', label: t('Команда', 'Team') },
-                { to: '/insights', label: t('Аналітика', 'Insights') },
+                { to: '/blog', label: t('Блог', 'Blog') },
                 { to: '/contacts', label: t('Контакти', 'Contacts') },
               ].map((item) => (
                 <li key={item.to}>

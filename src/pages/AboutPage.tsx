@@ -1,15 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { PageHeader } from '@/components/PageHeader';
 import { firmInfo } from '@/data/content';
+import { Seo } from '@/seo/Seo';
 
 export function AboutPage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        title={t('Про нас — АО «Танасишин, Михалевський і Партнери»', 'About T&M Boutique Law Firm')}
+        description={t(
+          'Адвокатське об’єднання «Танасишин, Михалевський і Партнери» надає юридичні послуги з 2014 року. Індивідуальний підхід до кожної справи. Львів, Україна.',
+          'Tanasyshyn, Mykhalevskyi & Partners has provided legal services since 2014. An individual approach to every matter. Lviv, Ukraine.'
+        )}
+        path="/about"
+      />
       <PageHeader
         label={t('Про фірму', 'The Firm')}
         title={t(

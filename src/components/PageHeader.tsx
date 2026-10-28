@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight, ArrowLeft } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
 import { Reveal } from '@/components/Reveal';
 
 export function PageHeader({

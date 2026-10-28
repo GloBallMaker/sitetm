@@ -1,15 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { PageHeader } from '@/components/PageHeader';
 import { practices } from '@/data/content';
+import { Seo } from '@/seo/Seo';
 
 export function PracticesPage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        title={t('Практики: бізнес, ІВ, податки, спори, приватні клієнти', 'Practice Areas: Business, IP, Tax, Disputes')}
+        description={t(
+          'Корпоративне право та супровід бізнесу, технології та інтелектуальна власність, податки та митниця, судові спори і кримінальний захист, сімейне та військове право.',
+          'Corporate and commercial law, technology and intellectual property, tax and customs, disputes and criminal defence, private clients and military law.'
+        )}
+        path="/practices"
+      />
       <PageHeader
         label={t('Експертиза', 'Expertise')}
         title={t('Практики', 'Practice Areas')}

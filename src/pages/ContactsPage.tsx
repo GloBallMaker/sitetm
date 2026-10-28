@@ -1,10 +1,15 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ArrowUpRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
+import { Link } from '@/components/LangLink';
 import { PageHeader } from '@/components/PageHeader';
 import { firmInfo, practices } from '@/data/content';
 import { supabase } from '@/lib/supabase';
+import { services } from '@/data/services';
+import { trackEvent } from '@/lib/analytics';
+import { Seo } from '@/seo/Seo';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -12,6 +17,19 @@ export function ContactsPage() {
   const { lang, t } = useLang();
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [area, setArea] = useState('');
+  const [searchParams] = useSearchParams();
+  const mountedAt = useRef(0);
+
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
+
+  // "Order" buttons on service pages link here with ?service=<slug>.
+  useEffect(() => {
+    const service = services.find((s) => s.slug === searchParams.get('service'));
+    if (service) setArea(service.title[lang]);
+  }, [searchParams, lang]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,7 +38,6 @@ export function ContactsPage() {
 
     const name = (formData.get('name') as string)?.trim();
     const email = (formData.get('email') as string)?.trim();
-    const area = (formData.get('area') as string)?.trim();
     const description = (formData.get('description') as string)?.trim();
     const consent = formData.get('consent') as string;
 
@@ -32,6 +49,19 @@ export function ContactsPage() {
 
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
+
+    // Bots fill the hidden field or submit instantly; pretend success and drop the request.
+    const isBot = Boolean(formData.get('website')) || Date.now() - mountedAt.current < 3000;
+    if (isBot) {
+      setStatus('success');
+      form.reset();
+      return;
+    }
+
+    if (!supabase) {
+      setStatus('error');
+      return;
+    }
 
     setStatus('submitting');
 
@@ -49,14 +79,24 @@ export function ContactsPage() {
       if (error) throw error;
 
       setStatus('success');
+      trackEvent('generate_lead', { area_of_interest: area || undefined, lang });
       form.reset();
-    } catch (err) {
+      setArea('');
+    } catch {
       setStatus('error');
     }
   };
 
   return (
     <>
+      <Seo
+        title={t('Контакти — юристи у Львові, вул. Стрийська, 148', 'Contact Our Lawyers in Lviv')}
+        description={t(
+          'Зв’яжіться з T&M Partners: +38 (068) 100 99 10, contact@tmlaw.com.ua. Львів, вул. Стрийська, 148, офіс 73. Пн–Пт 9:00–19:00.',
+          'Contact T&M Partners: +38 (068) 100 99 10, contact@tmlaw.com.ua. 148 Stryiska St., Office 73, Lviv. Mon–Fri 9:00–19:00.'
+        )}
+        path="/contacts"
+      />
       <PageHeader
         label={t('Контакти', 'Contact')}
         title={t('Почнемо розмову', 'Let\'s start a conversation')}
@@ -91,7 +131,7 @@ export function ContactsPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <form onSubmit={handleSubmit} noValidate className="relative space-y-6">
                   {status === 'error' && (
                     <div className="flex items-center gap-3 border border-red-400/30 bg-red-50 px-5 py-4">
                       <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />
@@ -109,13 +149,13 @@ export function ContactsPage() {
                     name="name"
                     required
                     error={errors.name}
-                    lang={lang}
+                    autoComplete="name"
                   />
 
                   <FormField
                     label={t('Компанія (необов\'язково)', 'Company (optional)')}
                     name="company"
-                    lang={lang}
+                    autoComplete="organization"
                   />
 
                   <FormField
@@ -123,7 +163,7 @@ export function ContactsPage() {
                     name="email"
                     required
                     error={errors.email}
-                    lang={lang}
+                    autoComplete="email"
                   />
 
                   <div>
@@ -133,14 +173,25 @@ export function ContactsPage() {
                     <select
                       id="area"
                       name="area"
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
                       className="w-full bg-transparent border-b border-ink/20 py-3 text-base focus:border-cobalt transition-colors outline-none"
                     >
-                      <option value="">{t('Оберіть практику', 'Select a practice')}</option>
-                      {practices.map((p) => (
-                        <option key={p.id} value={p.title[lang]}>
-                          {p.title[lang]}
-                        </option>
-                      ))}
+                      <option value="">{t('Оберіть практику або послугу', 'Select a practice or service')}</option>
+                      <optgroup label={t('Послуги', 'Services')}>
+                        {services.map((s) => (
+                          <option key={s.slug} value={s.title[lang]}>
+                            {s.title[lang]}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label={t('Практики', 'Practices')}>
+                        {practices.map((p) => (
+                          <option key={p.id} value={p.title[lang]}>
+                            {p.title[lang]}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                   </div>
 
@@ -161,6 +212,12 @@ export function ContactsPage() {
                     )}
                   </div>
 
+                  {/* Honeypot: hidden from people, irresistible to bots */}
+                  <div className="absolute -left-[9999px]" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -171,7 +228,10 @@ export function ContactsPage() {
                       {t(
                         'Я даю згоду на обробку моїх персональних даних відповідно до повідомлення про обробку персональних даних.',
                         'I consent to the processing of my personal data in accordance with the privacy policy.'
-                      )}
+                      )}{' '}
+                      <Link to="/privacy" className="text-cobalt underline underline-offset-2">
+                        {t('Детальніше', 'Read more')}
+                      </Link>
                     </span>
                   </label>
                   {errors.consent && (
@@ -271,13 +331,13 @@ function FormField({
   name,
   required,
   error,
-  lang,
+  autoComplete,
 }: {
   label: string;
   name: string;
   required?: boolean;
   error?: string;
-  lang: 'uk' | 'en';
+  autoComplete?: string;
 }) {
   return (
     <div>
@@ -288,6 +348,8 @@ function FormField({
         id={name}
         name={name}
         type="text"
+        autoComplete={autoComplete}
+        aria-invalid={error ? true : undefined}
         className="w-full bg-transparent border-b border-ink/20 py-3 text-base focus:border-cobalt transition-colors outline-none"
       />
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
