@@ -78,7 +78,7 @@ export function InsightsPage() {
           {/* Article grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
             {rest.map((article, i) => (
-              <Reveal key={article.id} delay={(i % 3) * 0.08}>
+              <Reveal key={article.slug} delay={(i % 3) * 0.08}>
                 <ArticleLink article={article} className="group block">
                   <div className="aspect-[4/3] bg-ink relative overflow-hidden mb-6">
                     <div className="absolute inset-0 flex items-center justify-center">

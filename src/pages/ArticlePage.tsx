@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom';
+import Markdown, { type Components } from 'react-markdown';
 import { Clock, ArrowUpRight } from 'lucide-react';
 import { Link } from '@/components/LangLink';
 import { useLang } from '@/context/lang';
@@ -114,7 +115,7 @@ export function ArticlePage() {
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
             {related.map((a, i) => (
-              <Reveal key={a.id} delay={i * 0.08}>
+              <Reveal key={a.slug} delay={i * 0.08}>
                 <Link to={`/blog/${a.slug}`} className="group block">
                   <div className="flex items-center gap-3 mb-3">
                     <span className="text-xs font-mono text-cobalt">{a.category[lang]}</span>
@@ -141,33 +142,41 @@ export function ArticlePage() {
   );
 }
 
-// Minimal markup: blank-line separated blocks, "## " headings, "- " list items.
+// Article text is Markdown written in the CMS. Raw HTML is not rendered.
+const markdownComponents: Components = {
+  // The page already has its h1.
+  h1: ({ children }) => <h2 className="text-xl lg:text-2xl font-bold tracking-tight pt-6">{children}</h2>,
+  h2: ({ children }) => <h2 className="text-xl lg:text-2xl font-bold tracking-tight pt-6">{children}</h2>,
+  h3: ({ children }) => <h3 className="text-lg lg:text-xl font-bold tracking-tight pt-4">{children}</h3>,
+  p: ({ children }) => <p className="text-base lg:text-lg text-ink/70 leading-relaxed">{children}</p>,
+  ul: ({ children }) => (
+    <ul className="list-disc pl-6 space-y-2 text-base lg:text-lg text-ink/70 leading-relaxed">{children}</ul>
+  ),
+  ol: ({ children, start }) => (
+    <ol start={start} className="list-decimal pl-6 space-y-2 text-base lg:text-lg text-ink/70 leading-relaxed">
+      {children}
+    </ol>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote className="border-l-2 border-cobalt pl-6 space-y-4">{children}</blockquote>
+  ),
+  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+  a: ({ children, href }) => (
+    <a
+      href={href}
+      className="text-cobalt underline underline-offset-2 hover:text-cobalt-dark"
+      {...(/^https?:/.test(href ?? '') && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {children}
+    </a>
+  ),
+  img: ({ src, alt }) => <img src={src} alt={alt ?? ''} loading="lazy" className="w-full h-auto" />,
+};
+
 function ArticleBody({ text }: { text: string }) {
   return (
     <div className="space-y-6">
-      {text.split('\n\n').map((block, i) => {
-        if (block.startsWith('## ')) {
-          return (
-            <h2 key={i} className="text-xl lg:text-2xl font-bold tracking-tight pt-6">
-              {block.slice(3)}
-            </h2>
-          );
-        }
-        if (block.startsWith('- ')) {
-          return (
-            <ul key={i} className="list-disc pl-6 space-y-2 text-base lg:text-lg text-ink/70 leading-relaxed">
-              {block.split('\n').map((line, j) => (
-                <li key={j}>{line.replace(/^- /, '')}</li>
-              ))}
-            </ul>
-          );
-        }
-        return (
-          <p key={i} className="text-base lg:text-lg text-ink/70 leading-relaxed">
-            {block}
-          </p>
-        );
-      })}
+      <Markdown components={markdownComponents}>{text}</Markdown>
     </div>
   );
 }

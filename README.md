@@ -25,11 +25,32 @@ npm run dev
 | What | Where |
 | --- | --- |
 | Services and prices (pages `/services/<slug>`) | `src/data/services.ts` |
-| Blog articles (`/blog/<slug>`) | `src/data/articles.ts` |
+| Blog articles (`/blog/<slug>`) | the editor at `/admin`, or `content/blog/<slug>.json` directly |
+| Blog categories | `src/data/articles.ts` and `public/admin/config.yml` (keep both in sync) |
 | Practice areas, team, testimonials, contacts | `src/data/content.ts` |
 | Page titles and descriptions | the `<Seo>` element at the top of each page in `src/pages/` |
 
 Ukrainian is served at the root, English under `/en`. An article without English text exists only in Ukrainian.
+
+## Article editor (`/admin`)
+
+[Sveltia CMS](https://sveltiacms.app) (free, MIT) runs entirely in the browser. "Опублікувати" commits the article to
+the `main` branch on GitHub, and the host rebuilds the site. It therefore needs the site to be deployed from this
+repository with automatic builds of `main`. The branch is set in `public/admin/config.yml`.
+
+**Signing in.** Click "Увійти за допомогою токена доступу" and follow the link to create a GitHub token. Use the
+repository owner's account and a fine-grained token limited to this repository with *Contents: Read and write*.
+The token stays in that browser; treat it like a password and do not sign in on shared computers.
+
+**Writing.** The page URL is made from the title and can be changed (tag icon on the right) only before the first
+publication. The English version is optional.
+
+**Updating the CMS.** The version is pinned in `public/admin/index.html`. Change it there and replace the
+`integrity` value with `sha384-` plus the output of:
+
+```bash
+curl -sL https://unpkg.com/@sveltia/cms@VERSION/dist/sveltia-cms.js | openssl dgst -sha384 -binary | base64
+```
 
 ## Moving from the old Weblium site without losing search rankings
 

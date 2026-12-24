@@ -208,7 +208,7 @@ export function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
             {featuredInsights(lang, 2).map((article, i) => (
-              <Reveal key={article.id} delay={i * 0.1}>
+              <Reveal key={article.slug} delay={i * 0.1}>
                 <Link
                   to={`/blog/${article.slug}`}
                   className="group block"

@@ -17,11 +17,12 @@ const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
 
 function toHtml(url, { emptyRoot = false } = {}) {
   const { html, head, lang } = render(url);
+  // Replacer functions, because "$" sequences in article text are special in replacement strings.
   return template
     .replace('<html lang="uk">', `<html lang="${lang}">`)
     .replace(/<title data-seo>.*?<\/title>/s, '')
-    .replace('<!--seo-head-->', head)
-    .replace('<div id="root"></div>', emptyRoot ? '<div id="root"></div>' : `<div id="root">${html}</div>`);
+    .replace('<!--seo-head-->', () => head)
+    .replace('<div id="root"></div>', () => (emptyRoot ? '<div id="root"></div>' : `<div id="root">${html}</div>`));
 }
 
 // "/" -> index.html, "/team" -> team.html, "/en/blog/x" -> en/blog/x.html.
