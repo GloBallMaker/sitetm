@@ -1,14 +1,31 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { Link } from '@/components/LangLink';
+import { ArrowUpRight, Clock } from 'lucide-react';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
-import { practices, testimonials, insights, firmInfo } from '@/data/content';
+import { practices, testimonials, firmInfo } from '@/data/content';
+import { featuredInsights } from '@/data/articles';
+import { services } from '@/data/services';
+import { ServiceCard } from '@/components/ServiceCard';
+import { Seo } from '@/seo/Seo';
+import { formatDate } from '@/lib/date';
 
 export function HomePage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        rawTitle
+        title={t(
+          'T&M Boutique Law Firm — юридична фірма у Львові | Адвокати з 2014 року',
+          'T&M Boutique Law Firm — Lawyers in Lviv, Ukraine | Since 2014'
+        )}
+        description={t(
+          'Адвокатське об’єднання «Танасишин, Михалевський і Партнери»: супровід бізнесу, реєстрація ТОВ і ФОП, торговельні марки, податкові та митні спори, кримінальне, військове та сімейне право. Львів, з 2014 року.',
+          'T&M Boutique Law Firm (Tanasyshyn, Mykhalevskyi & Partners): business and corporate law, IT and IP, trademarks, tax and customs disputes, litigation. Lviv, Ukraine, since 2014.'
+        )}
+        path="/"
+      />
       <Hero />
 
       {/* Practices */}
@@ -68,12 +85,53 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Services with prices (carried over from the old site's "special offers") */}
+      <section className="bg-ivory-200 py-24 lg:py-36 border-t border-ink/10">
+        <div className="mx-auto max-w-editorial px-6 lg:px-12">
+          <Reveal>
+            <div className="flex items-end justify-between mb-16 lg:mb-24">
+              <div>
+                <p className="label-lg mb-4">{t('Спеціальні пропозиції', 'Special offers')}</p>
+                <h2 className="text-section font-bold tracking-tight max-w-2xl">
+                  {t('Послуги з фіксованою вартістю', 'Fixed-price services')}
+                </h2>
+              </div>
+              <Link
+                to="/services"
+                className="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-dark transition-colors editorial-link"
+              >
+                {t('Усі послуги та ціни', 'All services & prices')}
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/10 border border-ink/10">
+            {services.slice(0, 6).map((service, i) => (
+              <Reveal key={service.slug} delay={(i % 3) * 0.08}>
+                <ServiceCard service={service} />
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt"
+            >
+              {t('Усі послуги та ціни', 'All services & prices')}
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* About teaser */}
       <section className="bg-ink text-ivory py-24 lg:py-40">
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
-              <p className="label-lg text-silver/60 mb-6">{t('Про фірму', 'The Firm')}</p>
+              <p className="label-lg text-silver mb-6">{t('Про фірму', 'The Firm')}</p>
               <div className="flex items-baseline gap-3">
                 <span className="text-6xl font-extrabold text-cobalt">{firmInfo.established}</span>
                 <span className="text-sm text-silver">{t('рік заснування', 'established')}</span>
@@ -91,7 +149,7 @@ export function HomePage() {
                 to="/about"
                 className="inline-flex items-center gap-1.5 mt-10 text-sm font-semibold text-cobalt hover:text-cobalt-light transition-colors editorial-link"
               >
-                {t('Дізнатися більше', 'Learn more')}
+                {t('Дізнатися більше про фірму', 'More about the firm')}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </Reveal>
@@ -133,13 +191,13 @@ export function HomePage() {
           <Reveal>
             <div className="flex items-end justify-between mb-16 lg:mb-24">
               <div>
-                <p className="label-lg mb-4">{t('Аналітика', 'Insights')}</p>
+                <p className="label-lg mb-4">{t('Блог', 'Blog')}</p>
                 <h2 className="text-section font-bold tracking-tight max-w-2xl">
                   {t('Правовий контекст для бізнесу', 'Legal context for business')}
                 </h2>
               </div>
               <Link
-                to="/insights"
+                to="/blog"
                 className="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:text-cobalt-dark transition-colors editorial-link"
               >
                 {t('Усі статті', 'All articles')}
@@ -149,10 +207,10 @@ export function HomePage() {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
-            {insights.slice(0, 2).map((article, i) => (
-              <Reveal key={article.id} delay={i * 0.1}>
+            {featuredInsights(lang, 2).map((article, i) => (
+              <Reveal key={article.slug} delay={i * 0.1}>
                 <Link
-                  to={`/insights/${article.slug}`}
+                  to={`/blog/${article.slug}`}
                   className="group block"
                 >
                   <div className="flex items-center gap-3 mb-4">
@@ -161,10 +219,10 @@ export function HomePage() {
                     <span className="text-xs text-silver">{formatDate(article.date, lang)}</span>
                   </div>
                   <h3 className="text-xl lg:text-2xl font-bold tracking-tight mb-4 group-hover:text-cobalt transition-colors leading-snug">
-                    {article.title[lang]}
+                    {article.title[lang] ?? article.title.uk}
                   </h3>
                   <p className="text-sm text-silver leading-relaxed mb-4">
-                    {article.excerpt[lang]}
+                    {article.excerpt[lang] ?? article.excerpt.uk}
                   </p>
                   <div className="flex items-center gap-2 text-xs text-silver">
                     <Clock className="w-3.5 h-3.5" />
@@ -182,7 +240,7 @@ export function HomePage() {
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <Reveal>
             <div className="text-center">
-              <p className="label-lg text-silver/60 mb-8">{t('Почнемо розмову', 'Start a conversation')}</p>
+              <p className="label-lg text-silver mb-8">{t('Почнемо розмову', 'Start a conversation')}</p>
               <h2 className="text-hero font-extrabold tracking-ultra-tight text-balance mb-8">
                 {t(
                   'КОЖНА СКЛАДНА СПРАВА ПОЧИНАЄТЬСЯ З РОЗМОВИ.',
@@ -204,16 +262,7 @@ export function HomePage() {
   );
 }
 
-import { Clock } from 'lucide-react';
 
-function formatDate(dateStr: string, lang: 'uk' | 'en') {
-  const date = new Date(dateStr);
-  const months = {
-    uk: ['січ', 'лют', 'бер', 'квіт', 'трав', 'черв', 'лип', 'серп', 'вер', 'жовт', 'лист', 'груд'],
-    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-  };
-  return `${date.getDate()} ${months[lang][date.getMonth()]} ${date.getFullYear()}`;
-}
 
 function Hero() {
   const { lang, t } = useLang();
@@ -240,9 +289,9 @@ function Hero() {
         <div className="mx-auto max-w-editorial w-full px-6 lg:px-12">
           {/* Metadata */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-12 lg:mb-16">
-            <span className="text-xs font-medium uppercase tracking-label text-silver">
-              {t('Незалежне юридичне мислення', 'Independent legal thinking')}
-            </span>
+            <h1 className="text-xs font-medium uppercase tracking-label text-silver">
+              {t('Юридична фірма у Львові', 'Law firm in Lviv')}
+            </h1>
             <span className="w-1 h-1 bg-silver/40 rounded-full" />
             <span className="text-xs font-medium uppercase tracking-label text-silver">
               {t('Україна', 'Ukraine')}
@@ -254,12 +303,12 @@ function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="text-hero font-extrabold tracking-ultra-tight leading-[0.9] mb-8 lg:mb-12">
+          <p className="text-hero font-extrabold tracking-ultra-tight leading-[0.9] mb-8 lg:mb-12">
             <span className="block">WE THINK</span>
             <span className="block">
               <span className="text-cobalt">BEYOND</span> THE LAW.
             </span>
-          </h1>
+          </p>
 
           {/* Supporting copy */}
           <div className="max-w-xl mb-12 lg:mb-16">
@@ -296,7 +345,7 @@ function Hero() {
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-8">
               <div>
-                <p className="text-xs text-silver/50 uppercase tracking-label">{t('Локація', 'Location')}</p>
+                <p className="text-xs text-silver uppercase tracking-label">{t('Локація', 'Location')}</p>
                 <p className="text-sm text-ivory mt-1">{firmInfo.city[lang]}, {firmInfo.country[lang]}</p>
               </div>
             </div>

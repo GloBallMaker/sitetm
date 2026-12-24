@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Адмінка — T&amp;M Partners</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <style>
+      /* Saving commits straight to the live branch, so the button says "Publish". */
+      button.primary[aria-keyshortcuts][data-label='Зберегти'] .truncated-text,
+      button.primary[aria-keyshortcuts][data-label='Save'] .truncated-text {
+        font-size: 0;
+      }
+      button.primary[aria-keyshortcuts][data-label='Зберегти'] .truncated-text::after,
+      button.primary[aria-keyshortcuts][data-label='Save'] .truncated-text::after {
+        content: 'Опублікувати';
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // The CMS switches screens inside view transitions; when data loads instantly they can finish out of
+      // order and leave the splash screen up after a reload. Without the API it switches screens directly.
+      document.startViewTransition = undefined;
+    </script>
+    <!-- Sveltia CMS (MIT). Pinned with an integrity hash because editors' GitHub tokens are used on this page;
+         to update, change the version and recompute the hash (see README). -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js"
+      integrity="sha384-CzSeObiJmvIW9AKOW7Vp1Sobnd2LQiGi4rm6clXrYXPz/wbeKyca5T+Z53aJgYVZ"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

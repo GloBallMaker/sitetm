@@ -1,15 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { PageHeader } from '@/components/PageHeader';
 import { practices } from '@/data/content';
+import { Seo } from '@/seo/Seo';
 
 export function PracticesPage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        title={t('Практики: бізнес, ІВ, податки, спори, приватні клієнти', 'Practice Areas: Business, IP, Tax, Disputes')}
+        description={t(
+          'Корпоративне право та супровід бізнесу, технології та інтелектуальна власність, податки та митниця, судові спори і кримінальний захист, сімейне та військове право.',
+          'Corporate and commercial law, technology and intellectual property, tax and customs, disputes and criminal defence, private clients and military law.'
+        )}
+        path="/practices"
+      />
       <PageHeader
         label={t('Експертиза', 'Expertise')}
         title={t('Практики', 'Practice Areas')}
@@ -60,7 +69,7 @@ export function PracticesPage() {
       <section className="bg-ink text-ivory py-24 lg:py-36">
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <Reveal>
-            <p className="label-lg text-silver/60 mb-4">{t('Процес', 'Process')}</p>
+            <p className="label-lg text-silver mb-4">{t('Процес', 'Process')}</p>
             <h2 className="text-section font-bold tracking-tight mb-16 lg:mb-24 max-w-2xl">
               {t('Як ми працюємо', 'How we work')}
             </h2>

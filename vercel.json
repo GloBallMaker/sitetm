@@ -1,0 +1,250 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home",
+      "destination": "/en",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/politika",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/politika",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/politika-1",
+      "destination": "/en/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/blog-1",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-1",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/blog-1",
+      "destination": "/en/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-2",
+      "destination": "/services/reiestraciya-tov",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-2",
+      "destination": "/services/reiestraciya-tov",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-2",
+      "destination": "/en/services/reiestraciya-tov",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-1",
+      "destination": "/services/reiestraciya-fop",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-1",
+      "destination": "/services/reiestraciya-fop",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-1",
+      "destination": "/en/services/reiestraciya-fop",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-1-1",
+      "destination": "/services/stvorennya-go-bf",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-1-1",
+      "destination": "/services/stvorennya-go-bf",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-1-1",
+      "destination": "/en/services/stvorennya-go-bf",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-1-1-1",
+      "destination": "/services/reiestraciya-torgovelnoyi-marky",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-1-1-1",
+      "destination": "/services/reiestraciya-torgovelnoyi-marky",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-1-1-1",
+      "destination": "/en/services/reiestraciya-torgovelnoyi-marky",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-1-1-1-1",
+      "destination": "/services/dogovory-intelektualna-vlasnist",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-1-1-1-1",
+      "destination": "/services/dogovory-intelektualna-vlasnist",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-1-1-1-1",
+      "destination": "/en/services/dogovory-intelektualna-vlasnist",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/reiestraciya-yuridichnih-osib-1-1-1-1-1",
+      "destination": "/services/zakhyst-prav-intelektualnoyi-vlasnosti",
+      "statusCode": 301
+    },
+    {
+      "source": "/reiestraciya-yuridichnih-osib-1-1-1-1-1",
+      "destination": "/services/zakhyst-prav-intelektualnoyi-vlasnosti",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/reiestraciya-yuridichnih-osib-1-1-1-1-1",
+      "destination": "/en/services/zakhyst-prav-intelektualnoyi-vlasnosti",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/gotovi-dokumenti-dlya-biznesu-1",
+      "destination": "/services/gotovi-dokumenty-dlya-biznesu",
+      "statusCode": 301
+    },
+    {
+      "source": "/gotovi-dokumenti-dlya-biznesu-1",
+      "destination": "/services/gotovi-dokumenty-dlya-biznesu",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/gotovi-dokumenti-dlya-biznesu-1",
+      "destination": "/en/services/gotovi-dokumenty-dlya-biznesu",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/abonentske-obslugovuvannya",
+      "destination": "/services/abonentske-obslugovuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/abonentske-obslugovuvannya",
+      "destination": "/services/abonentske-obslugovuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/abonentske-obslugovuvannya",
+      "destination": "/en/services/abonentske-obslugovuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/podatkove-konsultuvannya",
+      "destination": "/services/podatkove-konsultuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/podatkove-konsultuvannya",
+      "destination": "/services/podatkove-konsultuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/podatkove-konsultuvannya",
+      "destination": "/en/services/podatkove-konsultuvannya",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/llc-v-shtati-delaver",
+      "destination": "/services/llc-v-shtati-delaver",
+      "statusCode": 301
+    },
+    {
+      "source": "/llc-v-shtati-delaver",
+      "destination": "/services/llc-v-shtati-delaver",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/llc-v-shtati-delaver",
+      "destination": "/en/services/llc-v-shtati-delaver",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/llc-v-shtati-delaver-1",
+      "destination": "/services/ltd-u-velykij-brytaniyi",
+      "statusCode": 301
+    },
+    {
+      "source": "/llc-v-shtati-delaver-1",
+      "destination": "/services/ltd-u-velykij-brytaniyi",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/llc-v-shtati-delaver-1",
+      "destination": "/en/services/ltd-u-velykij-brytaniyi",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/llc-v-shtati-delaver-1-1",
+      "destination": "/services/korporaciya-v-shtati-delaver",
+      "statusCode": 301
+    },
+    {
+      "source": "/llc-v-shtati-delaver-1-1",
+      "destination": "/services/korporaciya-v-shtati-delaver",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/home/llc-v-shtati-delaver-1-1",
+      "destination": "/en/services/korporaciya-v-shtati-delaver",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,7 +11,7 @@
   }
 
   body {
-    font-family: 'Manrope', system-ui, sans-serif;
+    font-family: 'Manrope Variable', system-ui, sans-serif;
     background-color: #F4F1EA;
     color: #101010;
     font-weight: 400;
@@ -70,6 +69,22 @@
     mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
   }
+}
+
+/* Readable text colours (WCAG AA) for light and dark backgrounds */
+:root,
+.bg-ivory,
+.bg-ivory-200 {
+  --text-muted: 102 102 96;
+  --text-accent: 88 43 67;
+  --text-accent-light: 116 68 91;
+}
+.on-dark,
+.bg-ink,
+.hover\:bg-ink:hover {
+  --text-muted: 166 166 161;
+  --text-accent: 176 122 148;
+  --text-accent-light: 200 158 178;
 }
 
 /* Custom scrollbar */

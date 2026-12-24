@@ -1,10 +1,24 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { Link } from '@/components/LangLink';
+import { useLang } from '@/context/lang';
+import type { Lang } from '@/data/content';
+import { insights, hasEnglish } from '@/data/articles';
+import { stripLang } from '@/lib/i18n';
+
+// Path of the current page in the other language (UA-only articles fall back to the blog index).
+function alternatePath(basePath: string, target: Lang) {
+  const article = basePath.match(/^\/blog\/([^/]+)$/);
+  if (target === 'en' && article) {
+    const a = insights.find((i) => i.slug === article[1]);
+    if (a && !hasEnglish(a)) return '/blog';
+  }
+  return basePath;
+}
 
 export function Header() {
-  const { lang, setLang, t } = useLang();
+  const { lang, t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -25,19 +39,21 @@ export function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
+  const basePath = stripLang(location.pathname);
   const navItems = [
+    { to: '/services', label: t('Послуги', 'Services') },
     { to: '/practices', label: t('Практики', 'Practices') },
     { to: '/about', label: t('Про нас', 'About') },
     { to: '/team', label: t('Команда', 'Team') },
-    { to: '/insights', label: t('Аналітика', 'Insights') },
+    { to: '/blog', label: t('Блог', 'Blog') },
     { to: '/contacts', label: t('Контакти', 'Contacts') },
   ];
 
-  const isHome = location.pathname === '/';
+  const isHome = basePath === '/';
   const headerBg = scrolled || menuOpen
     ? 'bg-ivory/95 backdrop-blur-md border-b border-ink/10'
     : isHome
-      ? 'bg-transparent'
+      ? 'on-dark bg-transparent'
       : 'bg-ivory border-b border-ink/10';
   const textColor = scrolled || menuOpen || !isHome ? 'text-ink' : 'text-ivory';
 
@@ -51,12 +67,14 @@ export function Header() {
             <Link to="/" className="group flex items-center" aria-label="T&M Partners">
               <span className="relative h-11 w-11 overflow-hidden rounded-[10px] bg-ink shadow-sm">
                 <img
-                  src="/65394f7c2116030016324a73_optimized_1140_e1154x1154-7x0.webp"
+                  src="/logo-192.webp"
+                  width={192}
+                  height={192}
                   alt="T&M Boutique Law Firm"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </span>
-              <span className={`ml-3 text-[10px] font-medium uppercase tracking-label hidden sm:inline transition-colors ${scrolled || menuOpen || !isHome ? 'text-silver' : 'text-silver/70'}`}>
+              <span className="ml-3 text-[10px] font-medium uppercase tracking-label hidden sm:inline transition-colors text-silver">
                 Partners
               </span>
             </Link>
@@ -67,12 +85,12 @@ export function Header() {
                   key={item.to}
                   to={item.to}
                   className={`text-sm font-medium transition-colors relative group ${textColor} ${
-                    location.pathname.startsWith(item.to) ? 'text-cobalt' : ''
+                    basePath.startsWith(item.to) ? 'text-cobalt' : ''
                   }`}
                 >
                   {item.label}
                   <span className={`absolute -bottom-1 left-0 h-px bg-cobalt transition-all duration-300 ${
-                    location.pathname.startsWith(item.to) ? 'w-full' : 'w-0 group-hover:w-full'
+                    basePath.startsWith(item.to) ? 'w-full' : 'w-0 group-hover:w-full'
                   }`} />
                 </Link>
               ))}
@@ -80,25 +98,31 @@ export function Header() {
 
             <div className="flex items-center gap-4 lg:gap-6">
               <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium">
-                <button
-                  onClick={() => setLang('uk')}
+                <Link
+                  to={alternatePath(basePath, 'uk')}
+                  locale="uk"
+                  hrefLang="uk"
                   className={`px-1.5 py-1 transition-colors ${
                     lang === 'uk' ? 'text-cobalt' : textColor + ' hover:text-cobalt'
                   }`}
-                  aria-label="Українська"
+                  aria-label="UA — українська"
+                  aria-current={lang === 'uk' ? 'true' : undefined}
                 >
                   UA
-                </button>
+                </Link>
                 <span className={textColor}>/</span>
-                <button
-                  onClick={() => setLang('en')}
+                <Link
+                  to={alternatePath(basePath, 'en')}
+                  locale="en"
+                  hrefLang="en"
                   className={`px-1.5 py-1 transition-colors ${
                     lang === 'en' ? 'text-cobalt' : textColor + ' hover:text-cobalt'
                   }`}
-                  aria-label="English"
+                  aria-label="EN — English"
+                  aria-current={lang === 'en' ? 'true' : undefined}
                 >
                   EN
-                </button>
+                </Link>
               </div>
 
               <Link
@@ -124,7 +148,7 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
+        className={`on-dark fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
           menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
@@ -154,19 +178,23 @@ export function Header() {
 
           <div className="mt-12 flex items-center justify-between">
             <div className="flex items-center gap-3 text-sm font-medium">
-              <button
-                onClick={() => setLang('uk')}
-                className={`px-2 py-1 ${lang === 'uk' ? 'text-cobalt' : 'text-ivory/60'}`}
+              <Link
+                to={alternatePath(basePath, 'uk')}
+                locale="uk"
+                hrefLang="uk"
+                className={`px-2 py-1 ${lang === 'uk' ? 'text-cobalt-light' : 'text-ivory/60'}`}
               >
                 UA
-              </button>
+              </Link>
               <span className="text-ivory/30">/</span>
-              <button
-                onClick={() => setLang('en')}
-                className={`px-2 py-1 ${lang === 'en' ? 'text-cobalt' : 'text-ivory/60'}`}
+              <Link
+                to={alternatePath(basePath, 'en')}
+                locale="en"
+                hrefLang="en"
+                className={`px-2 py-1 ${lang === 'en' ? 'text-cobalt-light' : 'text-ivory/60'}`}
               >
                 EN
-              </button>
+              </Link>
             </div>
             <Link
               to="/contacts"

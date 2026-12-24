@@ -1,32 +1,50 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
-import { BackLink, ArrowLink } from '@/components/PageHeader';
+import { BackLink } from '@/components/PageHeader';
+import { ServiceCard } from '@/components/ServiceCard';
 import { practices } from '@/data/content';
+import { servicesByPractice } from '@/data/services';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+import { Seo } from '@/seo/Seo';
+import { absoluteUrl, breadcrumbJsonLd, orgRef } from '@/seo/site';
 
 export function PracticeDetailPage() {
   const { slug } = useParams();
-  const { lang, t } = useLang();
+  const { lang, t, lp } = useLang();
   const practice = practices.find((p) => p.slug === slug);
 
-  if (!practice) {
-    return (
-      <div className="min-h-screen bg-ivory flex items-center justify-center pt-20">
-        <div className="text-center">
-          <p className="text-silver mb-4">{t('Сторінку не знайдено', 'Page not found')}</p>
-          <Link to="/practices" className="text-cobalt font-semibold">
-            {t('Повернутися до практик', 'Back to practices')}
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  if (!practice) return <NotFoundPage />;
 
   const otherPractices = practices.filter((p) => p.slug !== slug);
+  const relatedServices = servicesByPractice(practice.id);
+  const path = `/practices/${practice.slug}`;
 
   return (
     <>
+      <Seo
+        title={t(`${practice.title.uk} — юристи у Львові`, `${practice.title.en} Lawyers in Ukraine`)}
+        description={`${practice.description[lang]} ${practice.services.map((s) => s[lang]).slice(0, 4).join(', ')}.`}
+        path={path}
+        jsonLd={[
+          breadcrumbJsonLd([
+            { name: t('Головна', 'Home'), path: lp('/') },
+            { name: t('Практики', 'Practices'), path: lp('/practices') },
+            { name: practice.title[lang], path: lp(path) },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: practice.title[lang],
+            description: practice.description[lang],
+            url: absoluteUrl(lp(path)),
+            provider: orgRef,
+            areaServed: { '@type': 'Country', name: 'Ukraine' },
+          },
+        ]}
+      />
       <section className="bg-ink text-ivory pt-40 pb-20 lg:pt-52 lg:pb-28">
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <BackLink to="/practices" label={t('Усі практики', 'All practices')} />
@@ -46,13 +64,12 @@ export function PracticeDetailPage() {
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
-              <p className="label-lg mb-6">{t('Послуги', 'Services')}</p>
+              <h2 className="label-lg mb-6">{t('Напрямки роботи', 'What we do')}</h2>
             </Reveal>
             <div className="lg:col-span-8">
               <ul className="divide-y divide-ink/10">
                 {practice.services.map((service, i) => (
-                  <Reveal key={i} delay={i * 0.05}>
-                    <li className="flex items-center gap-4 py-5 group">
+                  <Reveal key={i} as="li" delay={i * 0.05} className="flex items-center gap-4 py-5 group">
                       <span className="text-xs font-mono text-silver w-8">
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -60,7 +77,6 @@ export function PracticeDetailPage() {
                         {service[lang]}
                       </span>
                       <Check className="w-4 h-4 text-cobalt opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </li>
                   </Reveal>
                 ))}
               </ul>
@@ -68,6 +84,23 @@ export function PracticeDetailPage() {
           </div>
         </div>
       </section>
+
+      {relatedServices.length > 0 && (
+        <section className="bg-ivory pb-20 lg:pb-32">
+          <div className="mx-auto max-w-editorial px-6 lg:px-12">
+            <Reveal>
+              <h2 className="label-lg mb-8">{t('Послуги з фіксованою вартістю', 'Fixed-price services')}</h2>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/10 border border-ink/10">
+              {relatedServices.map((service, i) => (
+                <Reveal key={service.slug} delay={(i % 3) * 0.06}>
+                  <ServiceCard service={service} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Other practices */}
       <section className="bg-ivory-200 py-20 lg:py-32 border-t border-ink/10">

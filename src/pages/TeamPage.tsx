@@ -1,15 +1,33 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/components/LangLink';
 import { ArrowUpRight, Linkedin } from 'lucide-react';
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { PageHeader } from '@/components/PageHeader';
 import { team } from '@/data/content';
+import { Seo } from '@/seo/Seo';
+import { absoluteUrl, orgRef } from '@/seo/site';
 
 export function TeamPage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        title={t('Команда юристів та адвокатів', 'Our Lawyers')}
+        description={t(
+          'Юрій Михалевський, Євген Швадченко та команда юристів T&M Partners: корпоративне право, судові та митні спори, ІВ, податки, сімейне право.',
+          'Yurii Mykhalevskyi, Yevhen Shvadchenko and the T&M Partners team: corporate law, litigation, customs disputes, IP, tax and family law.'
+        )}
+        path="/team"
+        jsonLd={team.map((m) => ({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: m.name,
+          jobTitle: m.role[lang],
+          worksFor: orgRef,
+          ...(m.photo && { image: absoluteUrl(m.photo) }),
+        }))}
+      />
       <PageHeader
         label={t('Команда', 'Team')}
         title={t('Юристи, які думають стратегічно', 'Lawyers who think strategically')}
@@ -25,13 +43,26 @@ export function TeamPage() {
             {team.map((member, i) => (
               <Reveal key={member.id} delay={(i % 3) * 0.08}>
                 <article className="group">
-                  {/* Portrait placeholder — sophisticated geometric */}
                   <div className="relative aspect-[3/4] bg-ink overflow-hidden mb-6">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-6xl font-extrabold text-ivory/10 tracking-ultra-tight">
-                        {member.name.split(' ').map(n => n[0]).join('')}
-                      </span>
-                    </div>
+                    {member.photo ? (
+                      <img
+                        src={member.photo}
+                        srcSet={`${member.photo.replace('.webp', '-400.webp')} 400w, ${member.photo} 600w`}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
+                        alt={`${member.name} — ${member.role[lang]}, T&M Partners`}
+                        width={600}
+                        height={800}
+                        loading={i < 3 ? 'eager' : 'lazy'}
+                        className="absolute inset-0 h-full w-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span aria-hidden="true" className="text-6xl font-extrabold text-ivory/10 tracking-ultra-tight">
+                          {member.name.split(' ').map(n => n[0]).join('')}
+                        </span>
+                      </div>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     <div className="absolute top-0 left-0 w-full h-1 bg-cobalt opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     <div className="absolute bottom-0 left-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
                       <div className="flex flex-wrap gap-2">
@@ -47,9 +78,9 @@ export function TeamPage() {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold tracking-tight mb-1">
+                  <h2 className="text-xl font-bold tracking-tight mb-1">
                     {member.name}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-cobalt font-medium mb-4">
                     {member.role[lang]}
                   </p>

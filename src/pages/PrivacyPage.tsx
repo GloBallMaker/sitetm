@@ -1,13 +1,22 @@
-import { useLang } from '@/context/LanguageContext';
+import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { PageHeader } from '@/components/PageHeader';
 import { firmInfo } from '@/data/content';
+import { Seo } from '@/seo/Seo';
 
 export function PrivacyPage() {
   const { lang, t } = useLang();
 
   return (
     <>
+      <Seo
+        title={t('Повідомлення про обробку персональних даних', 'Privacy Notice')}
+        description={t(
+          'Як АО «Танасишин, Михалевський і Партнери» збирає, використовує та захищає персональні дані відвідувачів сайту tmlaw.com.ua.',
+          'How Tanasyshyn, Mykhalevskyi & Partners collects, uses and protects personal data of tmlaw.com.ua visitors.'
+        )}
+        path="/privacy"
+      />
       <PageHeader
         label={t('Правова інформація', 'Legal Information')}
         title={t(
@@ -96,7 +105,7 @@ export function PrivacyPage() {
                     'Ви маєте право на доступ до своїх персональних даних, їх виправлення або видалення. Для реалізації цих прав звертайтеся на ',
                     'You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at '
                   )}
-                  <a href={`mailto:${firmInfo.email}`} className="text-cobalt hover:underline">
+                  <a href={`mailto:${firmInfo.email}`} className="text-cobalt underline underline-offset-2">
                     {firmInfo.email}
                   </a>.
                 </p>

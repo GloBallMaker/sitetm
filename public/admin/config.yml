@@ -1,0 +1,111 @@
+# Article editor at /admin (Sveltia CMS). Pressing "Опублікувати"/"Зберегти" commits the article to the
+# branch below; the hosting provider then rebuilds the site.
+backend:
+  name: github
+  repo: GloBallMaker/sitetm
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'Blog: add "{{slug}}"'
+    update: 'Blog: update "{{slug}}"'
+    delete: 'Blog: delete "{{slug}}"'
+
+site_url: https://tmlaw.com.ua
+app_title: T&M Partners
+
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+# Latin URLs from Ukrainian titles.
+slug:
+  encoding: ascii
+  clean_accents: true
+  transliterate_locale: uk
+  maxlength: 80
+
+collections:
+  - name: blog
+    label: Статті
+    label_singular: Стаття
+    folder: content/blog
+    create: true
+    format: json
+    extension: json
+    identifier_field: title
+    slug:
+      template: '{{title}}'
+      # Changing the URL of a published article would lose its search rankings.
+      editable: [create]
+    preview_path: 'blog/{{slug}}'
+    summary: '{{title}} — {{date}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - name: title
+        label: Заголовок
+        widget: string
+      - name: date
+        label: Дата публікації
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: category
+        label: Категорія
+        widget: select
+        # Keep in sync with `categories` in src/data/articles.ts.
+        options:
+          - { label: Податки, value: tax }
+          - { label: Митниця та податки, value: customs }
+          - { label: Корпоративне право, value: corporate }
+          - { label: Інтелектуальна власність, value: ip }
+          - { label: Технології та IT, value: tech }
+          - { label: Судові спори, value: litigation }
+          - { label: Сімейне право, value: family }
+          - { label: Військове право, value: military }
+          - { label: Судова практика, value: case-study }
+          - { label: Новини, value: news }
+      - name: author
+        label: Автор
+        widget: string
+        required: false
+      - name: author_en
+        label: Автор англійською
+        widget: string
+        required: false
+      - name: excerpt
+        label: Короткий опис
+        hint: 1–2 речення. Показується в Google та на картці статті.
+        widget: text
+      - name: body
+        label: Текст статті
+        widget: richtext
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+        editor_components: [image]
+      - name: en
+        label: Англійська версія
+        hint: Необов’язково. Без неї стаття буде лише українською.
+        widget: object
+        required: false
+        fields:
+          - { name: title, label: Заголовок англійською, widget: string }
+          - { name: excerpt, label: Короткий опис англійською, widget: text }
+          - name: body
+            label: Текст англійською
+            widget: richtext
+            buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+            editor_components: [image]

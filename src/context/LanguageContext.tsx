@@ -1,41 +1,21 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useEffect, useMemo, ReactNode } from 'react';
 import type { Lang } from '@/data/content';
+import { LanguageContext } from '@/context/lang';
+import { localizePath } from '@/lib/i18n';
 
-interface LanguageContextValue {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-  t: (uk: string, en: string) => string;
-}
-
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('uk');
-
-  useEffect(() => {
-    const stored = localStorage.getItem('tm-lang') as Lang | null;
-    if (stored === 'uk' || stored === 'en') {
-      setLangState(stored);
-    }
-  }, []);
-
+export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem('tm-lang', lang);
   }, [lang]);
 
-  const setLang = (l: Lang) => setLangState(l);
-  const t = (uk: string, en: string) => (lang === 'uk' ? uk : en);
-
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
-      {children}
-    </LanguageContext.Provider>
+  const value = useMemo(
+    () => ({
+      lang,
+      t: (uk: string, en: string) => (lang === 'uk' ? uk : en),
+      lp: (path: string) => localizePath(path, lang),
+    }),
+    [lang]
   );
-}
 
-export function useLang() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error('useLang must be used within LanguageProvider');
-  return ctx;
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
