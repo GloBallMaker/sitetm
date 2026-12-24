@@ -65,7 +65,7 @@ export function AboutPage() {
       <section className="bg-ink text-ivory py-24 lg:py-36">
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <Reveal>
-            <p className="label-lg text-silver/60 mb-4">{t('Принципи', 'Principles')}</p>
+            <p className="label-lg text-silver mb-4">{t('Принципи', 'Principles')}</p>
             <h2 className="text-section font-bold tracking-tight mb-16 lg:mb-24 max-w-2xl">
               {t('Чому обирають нас', 'Why clients choose us')}
             </h2>

@@ -6,15 +6,18 @@ import type { Bilingual } from '@/data/content';
 // A field that may exist only in Ukrainian (the English version of an article is optional).
 export type Localized = { uk: string; en?: string };
 
-interface ArticleFile {
+// An article without its text, see articleMeta() in vite.config.ts.
+interface ArticleMeta {
   title: string;
   date: string;
   category: string;
   author?: string;
   author_en?: string;
   excerpt: string;
-  body: string;
-  en?: { title?: string; excerpt?: string; body?: string } | null;
+  titleEn?: string;
+  excerptEn?: string;
+  hasEnglish: boolean;
+  readingTime: number;
 }
 
 export interface InsightArticle {
@@ -25,8 +28,7 @@ export interface InsightArticle {
   date: string;
   readingTime: number;
   author?: Bilingual;
-  // Markdown.
-  content: Localized;
+  hasEnglish: boolean;
 }
 
 // Keep the keys in sync with the "category" options in public/admin/config.yml.
@@ -43,22 +45,24 @@ const categories: Record<string, Bilingual> = {
   news: { uk: 'Новини', en: 'News' },
 };
 
-const WORDS_PER_MINUTE = 180;
-
-const files = import.meta.glob<ArticleFile>('/content/blog/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<ArticleMeta>('/content/blog/*.json', {
+  eager: true,
+  query: '?meta',
+  import: 'default',
+});
 
 export const insights: InsightArticle[] = Object.entries(files).map(([path, a]) => ({
-  slug: path.split('/').pop()!.replace(/\.json$/, ''),
-  title: { uk: a.title, en: a.en?.title || undefined },
-  excerpt: { uk: a.excerpt, en: a.en?.excerpt || undefined },
+  slug: path.split('/').pop()!.replace(/\.json.*$/, ''),
+  title: { uk: a.title, en: a.titleEn },
+  excerpt: { uk: a.excerpt, en: a.excerptEn },
   category: categories[a.category] ?? categories.news,
   date: a.date,
-  readingTime: Math.max(1, Math.round(a.body.split(/\s+/).length / WORDS_PER_MINUTE)),
+  readingTime: a.readingTime,
   author: a.author ? { uk: a.author, en: a.author_en || a.author } : undefined,
-  content: { uk: a.body, en: a.en?.body || undefined },
+  hasEnglish: a.hasEnglish,
 }));
 
-export const hasEnglish = (a: InsightArticle) => Boolean(a.title.en && a.content.en);
+export const hasEnglish = (a: InsightArticle) => a.hasEnglish;
 
 export const loc = (field: Localized, lang: 'uk' | 'en') => field[lang] ?? field.uk;
 

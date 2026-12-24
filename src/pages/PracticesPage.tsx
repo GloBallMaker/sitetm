@@ -69,7 +69,7 @@ export function PracticesPage() {
       <section className="bg-ink text-ivory py-24 lg:py-36">
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <Reveal>
-            <p className="label-lg text-silver/60 mb-4">{t('Процес', 'Process')}</p>
+            <p className="label-lg text-silver mb-4">{t('Процес', 'Process')}</p>
             <h2 className="text-section font-bold tracking-tight mb-16 lg:mb-24 max-w-2xl">
               {t('Як ми працюємо', 'How we work')}
             </h2>

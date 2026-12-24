@@ -53,7 +53,7 @@ export function Header() {
   const headerBg = scrolled || menuOpen
     ? 'bg-ivory/95 backdrop-blur-md border-b border-ink/10'
     : isHome
-      ? 'bg-transparent'
+      ? 'on-dark bg-transparent'
       : 'bg-ivory border-b border-ink/10';
   const textColor = scrolled || menuOpen || !isHome ? 'text-ink' : 'text-ivory';
 
@@ -67,12 +67,14 @@ export function Header() {
             <Link to="/" className="group flex items-center" aria-label="T&M Partners">
               <span className="relative h-11 w-11 overflow-hidden rounded-[10px] bg-ink shadow-sm">
                 <img
-                  src="/logo.webp"
+                  src="/logo-192.webp"
+                  width={192}
+                  height={192}
                   alt="T&M Boutique Law Firm"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </span>
-              <span className={`ml-3 text-[10px] font-medium uppercase tracking-label hidden sm:inline transition-colors ${scrolled || menuOpen || !isHome ? 'text-silver' : 'text-silver/70'}`}>
+              <span className="ml-3 text-[10px] font-medium uppercase tracking-label hidden sm:inline transition-colors text-silver">
                 Partners
               </span>
             </Link>
@@ -103,7 +105,7 @@ export function Header() {
                   className={`px-1.5 py-1 transition-colors ${
                     lang === 'uk' ? 'text-cobalt' : textColor + ' hover:text-cobalt'
                   }`}
-                  aria-label="Українська"
+                  aria-label="UA — українська"
                   aria-current={lang === 'uk' ? 'true' : undefined}
                 >
                   UA
@@ -116,7 +118,7 @@ export function Header() {
                   className={`px-1.5 py-1 transition-colors ${
                     lang === 'en' ? 'text-cobalt' : textColor + ' hover:text-cobalt'
                   }`}
-                  aria-label="English"
+                  aria-label="EN — English"
                   aria-current={lang === 'en' ? 'true' : undefined}
                 >
                   EN
@@ -146,7 +148,7 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
+        className={`on-dark fixed inset-0 z-40 lg:hidden transition-all duration-500 ${
           menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >

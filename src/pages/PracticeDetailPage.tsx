@@ -69,8 +69,7 @@ export function PracticeDetailPage() {
             <div className="lg:col-span-8">
               <ul className="divide-y divide-ink/10">
                 {practice.services.map((service, i) => (
-                  <Reveal key={i} delay={i * 0.05}>
-                    <li className="flex items-center gap-4 py-5 group">
+                  <Reveal key={i} as="li" delay={i * 0.05} className="flex items-center gap-4 py-5 group">
                       <span className="text-xs font-mono text-silver w-8">
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -78,7 +77,6 @@ export function PracticeDetailPage() {
                         {service[lang]}
                       </span>
                       <Check className="w-4 h-4 text-cobalt opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </li>
                   </Reveal>
                 ))}
               </ul>

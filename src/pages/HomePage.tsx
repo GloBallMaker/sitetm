@@ -131,7 +131,7 @@ export function HomePage() {
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
-              <p className="label-lg text-silver/60 mb-6">{t('Про фірму', 'The Firm')}</p>
+              <p className="label-lg text-silver mb-6">{t('Про фірму', 'The Firm')}</p>
               <div className="flex items-baseline gap-3">
                 <span className="text-6xl font-extrabold text-cobalt">{firmInfo.established}</span>
                 <span className="text-sm text-silver">{t('рік заснування', 'established')}</span>
@@ -149,7 +149,7 @@ export function HomePage() {
                 to="/about"
                 className="inline-flex items-center gap-1.5 mt-10 text-sm font-semibold text-cobalt hover:text-cobalt-light transition-colors editorial-link"
               >
-                {t('Дізнатися більше', 'Learn more')}
+                {t('Дізнатися більше про фірму', 'More about the firm')}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
             </Reveal>
@@ -240,7 +240,7 @@ export function HomePage() {
         <div className="mx-auto max-w-editorial px-6 lg:px-12">
           <Reveal>
             <div className="text-center">
-              <p className="label-lg text-silver/60 mb-8">{t('Почнемо розмову', 'Start a conversation')}</p>
+              <p className="label-lg text-silver mb-8">{t('Почнемо розмову', 'Start a conversation')}</p>
               <h2 className="text-hero font-extrabold tracking-ultra-tight text-balance mb-8">
                 {t(
                   'КОЖНА СКЛАДНА СПРАВА ПОЧИНАЄТЬСЯ З РОЗМОВИ.',
@@ -345,7 +345,7 @@ function Hero() {
           <div className="flex items-center justify-between py-6">
             <div className="flex items-center gap-8">
               <div>
-                <p className="text-xs text-silver/50 uppercase tracking-label">{t('Локація', 'Location')}</p>
+                <p className="text-xs text-silver uppercase tracking-label">{t('Локація', 'Location')}</p>
                 <p className="text-sm text-ivory mt-1">{firmInfo.city[lang]}, {firmInfo.country[lang]}</p>
               </div>
             </div>

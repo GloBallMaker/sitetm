@@ -32,10 +32,17 @@ export default {
           dark: '#3D1D2F',
         },
       },
+      // Muted and accent text colours follow the background they are on; see index.css.
+      textColor: {
+        silver: { DEFAULT: 'rgb(var(--text-muted) / <alpha-value>)' },
+        cobalt: {
+          DEFAULT: 'rgb(var(--text-accent) / <alpha-value>)',
+          light: 'rgb(var(--text-accent-light) / <alpha-value>)',
+        },
+      },
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        serif: ['"Newsreader"', 'Georgia', 'serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Manrope Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'monospace'],
       },
       letterSpacing: {
         'ultra-tight': '-0.04em',
@@ -46,7 +53,7 @@ export default {
       },
       fontSize: {
         'display': ['clamp(2.5rem, 8vw, 7rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
-        'hero': ['clamp(3rem, 10vw, 9rem)', { lineHeight: '0.9', letterSpacing: '-0.04em' }],
+        'hero': ['clamp(min(3rem, 11.5vw), 10vw, 9rem)', { lineHeight: '0.9', letterSpacing: '-0.04em' }],
         'section': ['clamp(2rem, 5vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.03em' }],
       },
       maxWidth: {

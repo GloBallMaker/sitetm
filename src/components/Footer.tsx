@@ -15,7 +15,9 @@ export function Footer() {
             <Link to="/" className="inline-flex items-center">
               <span className="relative h-16 w-16 overflow-hidden rounded-[14px] bg-ink shadow-sm">
                 <img
-                  src="/logo.webp"
+                  src="/logo-192.webp"
+                  width={192}
+                  height={192}
                   alt="T&M Boutique Law Firm"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -48,14 +50,14 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <p className="mt-4 text-xs text-silver/60">
+            <p className="mt-4 text-xs text-silver">
               © {new Date().getFullYear()} {t('АО «Танасишин, Михалевський і Партнери»', 'Tanasyshyn, Mykhalevskyi & Partners')}
             </p>
           </div>
 
           {/* Navigation */}
           <div className="lg:col-span-3">
-            <p className="label-sm text-silver/60 mb-5">
+            <p className="label-sm text-silver mb-5">
               {t('Навігація', 'Navigation')}
             </p>
             <ul className="space-y-3">
@@ -81,7 +83,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-5">
-            <p className="label-sm text-silver/60 mb-5">
+            <p className="label-sm text-silver mb-5">
               {t('Контакти', 'Contact')}
             </p>
             <div className="space-y-4">
@@ -126,12 +128,12 @@ export function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-ivory/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-silver/50">
+          <p className="text-xs text-silver">
             {t('Всі права захищені.', 'All rights reserved.')}
           </p>
           <Link
             to="/privacy"
-            className="text-xs text-silver/50 hover:text-ivory transition-colors"
+            className="text-xs text-silver hover:text-ivory transition-colors"
           >
             {t('Повідомлення про обробку персональних даних', 'Privacy Policy & Personal Data Processing')}
           </Link>

@@ -1,4 +1,6 @@
 // Google Analytics 4 — same property as the old tmlaw.com.ua, so traffic history stays continuous.
+// Only the live site is measured, not local builds or the host's preview addresses.
+const LIVE_HOSTS = ['tmlaw.com.ua', 'www.tmlaw.com.ua'];
 const GA_ID: string = import.meta.env.VITE_GA_ID ?? 'G-S7KX426SP';
 
 declare global {
@@ -9,7 +11,7 @@ declare global {
 }
 
 export function initAnalytics() {
-  if (!import.meta.env.PROD || !GA_ID || window.gtag) return;
+  if (!LIVE_HOSTS.includes(window.location.hostname) || !GA_ID || window.gtag) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     // gtag.js expects the `arguments` object itself.
@@ -21,7 +23,10 @@ export function initAnalytics() {
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
+  // Events queue in dataLayer meanwhile, so the page itself can load first.
+  const load = () => document.head.appendChild(script);
+  if (document.readyState === 'complete') load();
+  else window.addEventListener('load', load, { once: true });
 }
 
 export function trackPageView() {

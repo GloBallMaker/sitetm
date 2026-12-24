@@ -67,6 +67,7 @@ curl -sL https://unpkg.com/@sveltia/cms@VERSION/dist/sveltia-cms.js | openssl dg
 4. **Google Search Console** (same property as before): submit `https://tmlaw.com.ua/sitemap.xml`,
    then use URL Inspection → "Request indexing" on the home page and the main service pages.
 5. **Google Analytics** keeps working on the same property (`G-S7KX426SP`, override with `VITE_GA_ID`).
+   Only `tmlaw.com.ua` is measured, not local or preview addresses.
    Form submissions are sent as the `generate_lead` event.
 6. **Google Business Profile**: make sure the address and phone there match the site
    (вул. Стрийська, 148, офіс 73; +38 068 100 99 10) and the website link is `https://tmlaw.com.ua/`.

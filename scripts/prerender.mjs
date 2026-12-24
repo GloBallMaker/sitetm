@@ -9,16 +9,20 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 
-const { render, getPrerenderRoutes, legacyRedirects, SITE_URL } = await import(
+const { render, preloadAllPages, getPrerenderRoutes, legacyRedirects, SITE_URL } = await import(
   pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
 );
+
+await preloadAllPages();
 
 const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
 
 function toHtml(url, { emptyRoot = false } = {}) {
   const { html, head, lang } = render(url);
   // Replacer functions, because "$" sequences in article text are special in replacement strings.
-  return template
+  // English pages have next to no Cyrillic text, so they do not preload that font.
+  const page = lang === 'en' ? template.replace(/\s*<link rel="preload"[^>]*cyrillic[^>]*>/, '') : template;
+  return page
     .replace('<html lang="uk">', `<html lang="${lang}">`)
     .replace(/<title data-seo>.*?<\/title>/s, '')
     .replace('<!--seo-head-->', () => head)

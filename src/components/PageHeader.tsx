@@ -15,7 +15,7 @@ export function PageHeader({
     <section className="bg-ink text-ivory pt-40 pb-20 lg:pt-52 lg:pb-28">
       <div className="mx-auto max-w-editorial px-6 lg:px-12">
         <Reveal>
-          <p className="label-lg text-silver/60 mb-6">{label}</p>
+          <p className="label-lg text-silver mb-6">{label}</p>
           <h1 className="text-display font-extrabold tracking-ultra-tight text-balance max-w-4xl">
             {title}
           </h1>

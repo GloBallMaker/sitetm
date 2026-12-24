@@ -6,6 +6,7 @@ import { useLang } from '@/context/lang';
 import { Reveal } from '@/components/Reveal';
 import { BackLink } from '@/components/PageHeader';
 import { sortedInsights, hasEnglish, loc } from '@/data/articles';
+import { readArticleBody } from '@/data/articleBodies';
 import { formatDate } from '@/lib/date';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { Seo } from '@/seo/Seo';
@@ -90,7 +91,7 @@ export function ArticlePage() {
           <p className="text-lg lg:text-xl text-ink/80 leading-relaxed mb-12 font-light">
             {loc(article.excerpt, lang)}
           </p>
-          <ArticleBody text={loc(article.content, lang)} />
+          <ArticleBody text={loc(readArticleBody(article.slug), lang)} />
 
           <div className="mt-16 border-t border-ink/10 pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <p className="text-lg font-semibold max-w-sm">

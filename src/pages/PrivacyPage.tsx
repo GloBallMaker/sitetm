@@ -105,7 +105,7 @@ export function PrivacyPage() {
                     'Ви маєте право на доступ до своїх персональних даних, їх виправлення або видалення. Для реалізації цих прав звертайтеся на ',
                     'You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at '
                   )}
-                  <a href={`mailto:${firmInfo.email}`} className="text-cobalt hover:underline">
+                  <a href={`mailto:${firmInfo.email}`} className="text-cobalt underline underline-offset-2">
                     {firmInfo.email}
                   </a>.
                 </p>

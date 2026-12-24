@@ -8,6 +8,8 @@ import { renderHead } from '@/seo/head';
 export { getPrerenderRoutes } from '@/seo/routes';
 export { legacyRedirects } from '@/seo/redirects';
 export { SITE_URL } from '@/seo/site';
+// Must finish before render(): renderToString cannot wait for lazily loaded pages.
+export { preloadAllPages } from '@/pages';
 
 // Used by scripts/prerender.mjs to produce static HTML for every route.
 export function render(url: string) {

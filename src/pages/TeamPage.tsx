@@ -47,6 +47,8 @@ export function TeamPage() {
                     {member.photo ? (
                       <img
                         src={member.photo}
+                        srcSet={`${member.photo.replace('.webp', '-400.webp')} 400w, ${member.photo} 600w`}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
                         alt={`${member.name} — ${member.role[lang]}, T&M Partners`}
                         width={600}
                         height={800}
@@ -55,7 +57,7 @@ export function TeamPage() {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-6xl font-extrabold text-ivory/10 tracking-ultra-tight">
+                        <span aria-hidden="true" className="text-6xl font-extrabold text-ivory/10 tracking-ultra-tight">
                           {member.name.split(' ').map(n => n[0]).join('')}
                         </span>
                       </div>
@@ -76,9 +78,9 @@ export function TeamPage() {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold tracking-tight mb-1">
+                  <h2 className="text-xl font-bold tracking-tight mb-1">
                     {member.name}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-cobalt font-medium mb-4">
                     {member.role[lang]}
                   </p>

@@ -1,26 +1,18 @@
+import { Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import type { Lang } from '@/data/content';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Layout } from '@/components/Layout';
-import { HomePage } from '@/pages/HomePage';
-import { PracticesPage } from '@/pages/PracticesPage';
-import { PracticeDetailPage } from '@/pages/PracticeDetailPage';
-import { ServicesPage } from '@/pages/ServicesPage';
-import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
-import { AboutPage } from '@/pages/AboutPage';
-import { TeamPage } from '@/pages/TeamPage';
-import { InsightsPage } from '@/pages/InsightsPage';
-import { ArticlePage } from '@/pages/ArticlePage';
-import { ContactsPage } from '@/pages/ContactsPage';
-import { PrivacyPage } from '@/pages/PrivacyPage';
-import { NotFoundPage } from '@/pages/NotFoundPage';
+import { pages, NotFoundPage } from '@/pages';
 import { legacyRedirects } from '@/seo/redirects';
 
 function LangShell({ lang }: { lang: Lang }) {
   return (
     <LanguageProvider lang={lang}>
       <Layout>
-        <Outlet />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </Layout>
     </LanguageProvider>
   );
@@ -28,17 +20,13 @@ function LangShell({ lang }: { lang: Lang }) {
 
 const pageRoutes = (
   <>
-    <Route index element={<HomePage />} />
-    <Route path="services" element={<ServicesPage />} />
-    <Route path="services/:slug" element={<ServiceDetailPage />} />
-    <Route path="practices" element={<PracticesPage />} />
-    <Route path="practices/:slug" element={<PracticeDetailPage />} />
-    <Route path="about" element={<AboutPage />} />
-    <Route path="team" element={<TeamPage />} />
-    <Route path="blog" element={<InsightsPage />} />
-    <Route path="blog/:slug" element={<ArticlePage />} />
-    <Route path="contacts" element={<ContactsPage />} />
-    <Route path="privacy" element={<PrivacyPage />} />
+    {pages.map(({ path, Page }) =>
+      path === '/' ? (
+        <Route key={path} index element={<Page />} />
+      ) : (
+        <Route key={path} path={path.slice(1)} element={<Page />} />
+      )
+    )}
     <Route path="*" element={<NotFoundPage />} />
   </>
 );

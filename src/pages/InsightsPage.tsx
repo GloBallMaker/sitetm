@@ -48,7 +48,7 @@ export function InsightsPage() {
               <div className="lg:col-span-5">
                 <div className="aspect-[4/3] bg-ink relative overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-8xl font-extrabold text-ivory/5 tracking-ultra-tight">
+                    <span aria-hidden="true" className="text-8xl font-extrabold text-ivory/5 tracking-ultra-tight">
                       01
                     </span>
                   </div>
@@ -82,7 +82,7 @@ export function InsightsPage() {
                 <ArticleLink article={article} className="group block">
                   <div className="aspect-[4/3] bg-ink relative overflow-hidden mb-6">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-6xl font-extrabold text-ivory/5 tracking-ultra-tight">
+                      <span aria-hidden="true" className="text-6xl font-extrabold text-ivory/5 tracking-ultra-tight">
                         {String(i + 2).padStart(2, '0')}
                       </span>
                     </div>

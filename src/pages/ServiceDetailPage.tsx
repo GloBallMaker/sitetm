@@ -108,14 +108,12 @@ export function ServiceDetailPage() {
               <div className="lg:col-span-8">
                 <ul className="divide-y divide-ink/10">
                   {service.includes.map((item, i) => (
-                    <Reveal key={i} delay={i * 0.05}>
-                      <li className="flex items-start gap-4 py-5">
+                    <Reveal key={i} as="li" delay={i * 0.05} className="flex items-start gap-4 py-5">
                         <span className="text-xs font-mono text-silver w-8 pt-1.5">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span className="text-base lg:text-lg font-medium flex-1">{item[lang]}</span>
                         <Check className="w-4 h-4 text-cobalt mt-1.5" />
-                      </li>
                     </Reveal>
                   ))}
                 </ul>

@@ -6,7 +6,6 @@ import { Reveal } from '@/components/Reveal';
 import { Link } from '@/components/LangLink';
 import { PageHeader } from '@/components/PageHeader';
 import { firmInfo, practices } from '@/data/content';
-import { supabase } from '@/lib/supabase';
 import { services } from '@/data/services';
 import { trackEvent } from '@/lib/analytics';
 import { Seo } from '@/seo/Seo';
@@ -58,14 +57,13 @@ export function ContactsPage() {
       return;
     }
 
-    if (!supabase) {
-      setStatus('error');
-      return;
-    }
-
     setStatus('submitting');
 
     try {
+      // Loaded on demand: only visitors who send the form need the database client.
+      const { supabase } = await import('@/lib/supabase');
+      if (!supabase) throw new Error('Supabase is not configured');
+
       const { error } = await supabase.from('contact_inquiries').insert({
         name,
         company: (formData.get('company') as string)?.trim() || null,
